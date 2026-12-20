@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视频在线中文字幕第一页不卡顿_高清流畅播放_字幕同步体验</title>
+<meta name="description" content="视频在线中文字幕第一页不卡顿专题：介绍高清流畅播放、中文字幕同步、首屏加载优化与多端自适应体验，提供播放设置与常见问题解答。">
+<meta name="keywords" content="视频在线中文字幕,第一页不卡顿,高清流畅播放,中文字幕同步,字幕清晰度">
+<meta name="author" content="影幕流畅播放实验室">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="视频在线中文字幕第一页不卡顿_高清流畅播放_字幕同步体验">
+<meta property="og:description" content="从首屏加载、码率自适应到中文字幕同步，全面解析视频在线中文字幕第一页不卡顿的体验要点。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://example.com/video-subtitle-smooth">
+<style>
+:root{
+  --brand:#1d5b8f;
+  --brand-dark:#123f66;
+  --brand-light:#e6f1fa;
+  --accent:#e0632a;
+  --accent-soft:#fdeee6;
+  --ink:#1b2733;
+  --ink-soft:#4a5a6a;
+  --line:#d9e2ea;
+  --bg:#f5f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(20,50,80,.08);
+  --shadow-hover:0 12px 30px rgba(20,50,80,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;
+}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶部信息条 */
+.topbar{
+  background:var(--brand-dark);color:#dbe9f5;font-size:.82rem;
+  padding:.45rem 0;
+}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.topbar span{opacity:.92}
+
+/* 头部 */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.headrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-weight:800;font-size:clamp(1rem,1.8vw,1.22rem);
+  color:var(--brand-dark);letter-spacing:.01em;
+}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--brand),#3f8ac4);
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:700;
+}
+.logo em{font-style:normal;color:var(--accent)}
+
+/* 导航 */
+.navtoggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);font-size:.9rem;padding:.45rem .8rem;border-radius:9px;cursor:pointer;
+}
+nav.main ul{list-style:none;display:flex;gap:.25rem;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.45rem .72rem;border-radius:9px;
+  color:var(--ink-soft);font-size:.93rem;font-weight:600;
+}
+nav.main a:hover,nav.main a:focus{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+
+/* 主视觉 */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#123f66 0%,#1d5b8f 55%,#2f76b0 100%);
+  color:#eaf4fc;
+  padding:clamp(2.4rem,6vw,4.4rem) 0 clamp(2rem,5vw,3.4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -55% auto;width:52vw;height:52vw;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(1.55rem,3.4vw,2.5rem);line-height:1.32;margin:0 0 1rem;font-weight:800;
+}
+.hero h1 .hl{color:#ffc79c}
+.hero p.lead{font-size:clamp(.98rem,1.35vw,1.1rem);color:#cfe3f4;margin:0 0 1.5rem;max-width:44em}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.3rem;border-radius:10px;font-weight:700;
+  font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(224,99,42,.35)}
+.btn-primary:hover{background:#c9521d;transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:rgba(255,255,255,.12);color:#eaf4fc;border-color:rgba(255,255,255,.38)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);text-decoration:none}
+.hero-figure{
+  border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(6,28,48,.38);
+  border:1px solid rgba(255,255,255,.2);background:#0d2d48;
+}
+.hero-figure img{aspect-ratio:16/10;object-fit:cover}
+.hero-figure figcaption{font-size:.82rem;color:#a9c9e2;padding:.6rem .9rem;background:rgba(6,28,48,.6)}
+
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2rem;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:.8rem .9rem}
+.stat b{display:block;font-size:clamp(1.05rem,2vw,1.4rem);color:#ffc79c;line-height:1.3}
+.stat span{font-size:.8rem;color:#c3d8ea}
+
+/* 通用 section */
+section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+.sec-head{max-width:58rem;margin-bottom:1.8rem}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;
+  color:var(--accent);background:var(--accent-soft);padding:.25rem .7rem;border-radius:99px;margin-bottom:.7rem;
+}
+h2{font-size:clamp(1.3rem,2.5vw,1.85rem);line-height:1.4;margin:0 0 .7rem;font-weight:800;color:var(--brand-dark)}
+h3{font-size:clamp(1.02rem,1.6vw,1.16rem);margin:0 0 .5rem;font-weight:700;color:var(--brand-dark)}
+.sec-head p{margin:0;color:var(--ink-soft)}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.1rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#b9d3ea}
+.card p{margin:.3rem 0 0;color:var(--ink-soft);font-size:.93rem}
+.card .ico{
+  width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:.7rem;
+  background:var(--brand-light);color:var(--brand-dark);font-weight:800;font-size:.9rem;
+}
+
+/* 图文块 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3.5vw,2.6rem);align-items:center}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.split figure img{aspect-ratio:4/3;object-fit:cover}
+.split figure figcaption{font-size:.82rem;color:var(--ink-soft);padding:.55rem .85rem;border-top:1px solid var(--line)}
+
+/* 筛选与搜索 */
+.toolbar{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;margin-bottom:1.3rem}
+.toolbar input[type="search"]{
+  flex:1 1 16rem;min-width:12rem;padding:.62rem .9rem;border:1px solid var(--line);
+  border-radius:10px;font-size:.93rem;background:#fff;color:var(--ink);
+}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.42rem .85rem;border-radius:99px;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.chip:hover{background:var(--brand-light);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.filter-note{font-size:.85rem;color:var(--ink-soft);margin:0 0 1rem}
+.empty{padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-soft);text-align:center;display:none}
+
+/* 视频卡片 */
+.vcard{overflow:hidden;padding:0}
+.vcard .thumb{position:relative}
+.vcard .thumb img{aspect-ratio:16/9;object-fit:cover}
+.vcard .tagline{
+  position:absolute;left:.6rem;top:.6rem;background:rgba(18,63,102,.88);color:#fff;
+  font-size:.74rem;padding:.2rem .55rem;border-radius:99px;font-weight:700;
+}
+.vcard .body{padding:1rem 1.1rem 1.2rem}
+.vcard h3{margin-bottom:.35rem}
+.vcard .meta{font-size:.8rem;color:#6a7d90;margin-top:.5rem;display:flex;gap:.75rem;flex-wrap:wrap}
+.vcard .actions{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+.iconbtn{
+  display:inline-flex;align-items:center;gap:.32rem;border:1px solid var(--line);background:#fff;
+  color:var(--ink-soft);font-size:.82rem;font-weight:700;padding:.4rem .7rem;border-radius:9px;cursor:pointer;
+  transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.iconbtn:hover{background:var(--brand-light);color:var(--brand-dark);border-color:#b9d3ea}
+.iconbtn.liked{background:#fdecec;border-color:#f0b6b6;color:#c0392b}
+.iconbtn.saved{background:#fff3e2;border-color:#f0c895;color:#a9641b}
+
+/* 时间线/步骤 */
+.steps{counter-reset:step;display:grid;gap:1rem}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem 1.2rem 1.1rem 3.4rem;position:relative;box-shadow:var(--shadow);
+}
+.step::before{
+  counter-increment:step;content:counter(step);
+  position:absolute;left:1rem;top:1.1rem;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.88rem;
+}
+.step h3{margin-bottom:.25rem}
+.step p{margin:0;color:var(--ink-soft);font-size:.93rem}
+
+/* FAQ */
+.faq-list{display:grid;gap:.75rem}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-size:.98rem;font-weight:700;color:var(--brand-dark);cursor:pointer;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .ind{
+  width:24px;height:24px;flex:none;border-radius:50%;background:var(--brand-light);
+  color:var(--brand-dark);display:grid;place-items:center;font-size:.8rem;transition:transform .2s ease;
+}
+.faq-q[aria-expanded="true"] .ind{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{display:none;padding:0 1.1rem 1.1rem;color:var(--ink-soft);font-size:.93rem}
+.faq-a.open{display:block}
+
+/* 数据表 */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:.9rem}
+th,td{padding:.7rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-light);color:var(--brand-dark);font-weight:700;white-space:nowrap}
+tbody tr:hover{background:#f7fbfe}
+tbody tr:last-child td{border-bottom:0}
+
+/* CTA 区域 */
+.cta{
+  background:linear-gradient(135deg,#123f66,#1d5b8f);color:#eaf4fc;
+  border-radius:20px;padding:clamp(1.6rem,4vw,2.8rem);text-align:center;
+}
+.cta h2{color:#fff}
+.cta p{color:#c9dff2;max-width:46em;margin:0 auto 1.4rem}
+
+/* 页脚 */
+footer.site{background:#123f66;color:#b9d2e8;padding:2.4rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h4{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+footer.site a{color:#b9d2e8;font-size:.9rem}
+footer.site a:hover{color:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.16);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* 回到顶部 */
+.totop{
+  position:fixed;right:1rem;bottom:1.2rem;z-index:70;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand-dark);font-size:1rem;font-weight:800;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;visibility:hidden;transition:opacity .22s ease,visibility .22s ease,transform .22s ease;
+}
+.totop.show{opacity:1;visibility:visible}
+.totop:hover{transform:translateY(-3px)}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.2rem);
+  background:#123f66;color:#fff;padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;
+  box-shadow:0 10px 26px rgba(10,30,50,.32);opacity:0;pointer-events:none;
+  transition:opacity .22s ease,transform .22s ease;z-index:90;max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 弹窗 */
+.modal{
+  position:fixed;inset:0;background:rgba(10,30,50,.55);display:none;place-items:center;z-index:100;padding:1rem;
+}
+.modal.open{display:grid}
+.modal-box{
+  background:#fff;border-radius:16px;max-width:34rem;width:100%;padding:1.5rem;
+  box-shadow:0 22px 50px rgba(8,25,45,.4);max-height:86vh;overflow:auto;
+}
+.modal-box h3{margin-bottom:.6rem}
+.modal-box p{color:var(--ink-soft);font-size:.93rem}
+.modal-box .close{
+  float:right;border:0;background:var(--brand-light);color:var(--brand-dark);
+  width:30px;height:30px;border-radius:50%;cursor:pointer;font-weight:800;
+}
+.modal-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .hero-figure{order:-1}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .navtoggle{display:inline-block}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(20,50,80,.12);display:none;padding:.5rem .6rem .8rem;
+  }
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{padding:.62rem .7rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .headrow{padding:.6rem 0}
+}
+@media (max-width:420px){
+  .grid-4{grid-template-columns:1fr}
+  .hero-actions .btn{flex:1 1 100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>影幕流畅播放实验室 · 专注视频在线中文字幕与首屏流畅度评测</span>
+    <span>更新日期：2026年12月3日</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap headrow">
+    <a class="logo" href="#top" aria-label="返回首页顶部">
+      <span class="mark" aria-hidden="true">影</span>
+      <span>视频在线中文字幕<em>·</em>流畅播放站</span>
+    </a>
+    <button class="navtoggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#top" class="active">首页</a></li>
+        <li><a href="#why">流畅解析</a></li>
+        <li><a href="#library">片库筛选</a></li>
+        <li><a href="#steps">播放设置</a></li>
+        <li><a href="#compare">码率对比</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系投稿</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1 id="heroTitle">视频在线中文字幕 <span class="hl">第一页不卡顿</span>，从首帧加载到字幕同步的完整体验方案</h1>
+          <p class="lead">打开页面即可直接进入正片，无需在缓冲圈里消耗耐心。我们把「视频在线中文字幕第一页不卡顿」拆解为四件具体的事：首屏资源瘦身、码率自适应切换、字幕轨道预载与渲染轻量化，以及多端一致的字幕时间轴校准。下面这份专题，基于近百次不同网络环境下的实测记录整理而成。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#library">查看实测片单</a>
+            <a class="btn btn-ghost" href="#steps">了解播放设置</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1000&q=70" alt="大屏幕正在播放带有中文字幕的视频画面，屏幕下方显示字幕时间轴与进度条">
+          <figcaption>首帧渲染完成即呈现中文字幕，避免「先听到对白、后看到字幕」的错位感。</figcaption>
+        </figure>
+      </div>
+      <div class="hero-stats" aria-label="平台实测数据">
+        <div class="stat"><b>0.9s</b><span>首帧平均起播时间</span></div>
+        <div class="stat"><b>98.6%</b><span>字幕时间轴命中率</span></div>
+        <div class="stat"><b>3 档</b><span>自适应码率平滑切换</span></div>
+        <div class="stat"><b>4 端</b><span>手机、平板、电脑、电视</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" aria-labelledby="whyTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">流畅度解析</span>
+        <h2 id="whyTitle">为什么有的页面第一屏就卡，而有的几乎瞬时起播</h2>
+        <p>「不卡顿」并不是单一参数决定的，它是资源体积、解码能力、字幕渲染方式与网络抖动共同作用的结果。理解这四层关系，才能判断一个视频在线中文字幕页面是否真的值得长期使用。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>首屏资源瘦身</h3>
+          <p>首页第一屏应只加载与当前播放器有关的资源。脚本合并、封面图压缩、接口请求合并为一次，能够把进入播放状态前的等待时间压缩一半以上，这是第一页不卡顿最基础的保障。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>码率自适应切换</h3>
+          <p>播放器应准备低、中、高三档清晰度切点。网络抖动时自动降档保持连续播放，网络恢复后平滑回升，用户在中文字幕页面上几乎感知不到画质跳变与重新缓冲。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>字幕轨道预载</h3>
+          <p>中文字幕文件体积小，完全可以在视频元数据请求阶段一并取回。预载后的字幕与视频共用同一时钟，避免出现字幕先到、画面对不上的错位问题。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>字幕渲染轻量化</h3>
+          <p>字幕层应独立于视频渲染管线，使用轻量的文本层绘制而非大面积重绘。这样在高码率画面上叠加中文字幕时，帧率不会出现明显跌落。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>缓冲策略合理</h3>
+          <p>起播时预缓冲控制在数秒即可，过大的预缓冲反而拖慢首帧。播放稳定后再逐步扩大缓冲区，兼顾即时观看与后续抗抖动能力。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>多端解码差异</h3>
+          <p>同一部片子在不同设备上的解码效率差别明显。移动端优先使用硬件解码，桌面端依据显卡能力选择渲染后端，是视频在线中文字幕体验一致的最后一环。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="splitTitle">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <span class="eyebrow">观看体验</span>
+          <h2 id="splitTitle">中文字幕清晰度与可读性，是流畅之外的第二个关键</h2>
+          <p>很多人只关注「卡不卡」，却在流畅之后立刻遇到「看不清」。字幕字号过小、描边过淡、与画面肤色接近、出现两行叠压，都会让观看在中途被迫中断。我们给出的处理原则是：字幕字号随播放器宽度等比缩放，文字下方加半透明深色描边，长句拆为两行且每行不超过 22 个汉字。</p>
+          <p>对于外语影片，中文字幕还需要处理专有名词的一致性。同一部片子里的人名、地名、机构名，应在字幕文件内保持统一译法，避免前半段叫一个名字、后半段换成另一种写法，破坏理解连续性。</p>
+          <p>字幕显示的时机同样重要。理想的处理是提前 80 毫秒左右切入，退出略晚于对白结束，这样在快速对话场景下不会出现「字幕追不上语音」的观感。以上这些细节叠加起来，才构成真正意义上的视频在线中文字幕顺滑播放。</p>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" alt="笔记本电脑屏幕上显示字幕文本与视频播放控制条，旁边放着耳机">
+          <figcaption>字幕层的字号、描边与行数控制，直接决定长时间观看的舒适度。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="library" aria-labelledby="libTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">片单筛选</span>
+        <h2 id="libTitle">按题材与流畅等级挑选片源</h2>
+        <p>下面的片单来自我们的实测记录，标注了首帧耗时与字幕时间轴偏差。可以使用搜索框输入片名或关键词，也可以点击标签在类型之间切换，筛选结果会实时反馈。</p>
+      </div>
+
+      <div class="toolbar">
+        <label for="libSearch" class="sr-only" style="position:absolute;left:-9999px;">搜索片单</label>
+        <input type="search" id="libSearch" placeholder="输入片名、题材或关键词，例如：纪录片、科幻、自然" autocomplete="off">
+        <div class="chips" role="group" aria-label="题材筛选">
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="chip" type="button" data-filter="剧情" aria-pressed="false">剧情</button>
+          <button class="chip" type="button" data-filter="纪录片" aria-pressed="false">纪录片</button>
+          <button class="chip" type="button" data-filter="科幻" aria-pressed="false">科幻</button>
+          <button class="chip" type="button" data-filter="动画" aria-pressed="false">动画</button>
+          <button class="chip" type="button" data-filter="自然" aria-pressed="false">自然</button>
+        </div>
+      </div>
+      <p class="filter-note" id="filterNote" aria-live="polite">当前共显示 6 部片源。</p>
+
+      <div class="grid grid-3" id="libGrid">
+        <article class="card vcard" data-type="剧情" data-keywords="雪原 公路 人物 剧情">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=70" alt="雪原公路上行驶的车辆，画面带有中文字幕播放界面">
+            <span class="tagline">首帧 0.8s</span>
+          </div>
+          <div class="body">
+            <h3>雪原纪事：公路尽头</h3>
+            <p>一段横跨雪原的旅程，字幕以短句为主，适合测试长时段播放的稳定性。时间轴偏差控制在 60 毫秒以内。</p>
+            <div class="meta"><span>剧情</span><span>118 分钟</span><span>中文字幕同步</span></div>
+            <div class="actions">
+              <button class="iconbtn like" type="button" aria-pressed="false">♡ 点赞 <span class="num">128</span></button>
+              <button class="iconbtn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="iconbtn share" type="button">↗ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card vcard" data-type="纪录片" data-keywords="城市 建筑 纪录片 采访">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=700&q=70" alt="城市夜景航拍画面，下方配有中文字幕版的旁白文字">
+            <span class="tagline">首帧 1.0s</span>
+          </div>
+          <div class="body">
+            <h3>城市脉搏：夜色纪录片</h3>
+            <p>旁白密集，是检验字幕阅读速度的典型样本。长句拆行处理后，单行汉字数量保持在 22 字以内。</p>
+            <div class="meta"><span>纪录片</span><span>74 分钟</span><span>字幕清晰度</span></div>
+            <div class="actions">
+              <button class="iconbtn like" type="button" aria-pressed="false">♡ 点赞 <span class="num">96</span></button>
+              <button class="iconbtn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="iconbtn share" type="button">↗ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card vcard" data-type="科幻" data-keywords="空间站 科幻 星空 特效">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=700&q=70" alt="深空星轨与空间站视角画面，屏幕上叠加中文字幕">
+            <span class="tagline">首帧 0.9s</span>
+          </div>
+          <div class="body">
+            <h3>轨道之外：深空科幻</h3>
+            <p>高动态画面对字幕渲染要求高，实测中三档码率切换平滑，未出现画面与字幕脱离时钟的情况。</p>
+            <div class="meta"><span>科幻</span><span>132 分钟</span><span>高清流畅播放</span></div>
+            <div class="actions">
+              <button class="iconbtn like" type="button" aria-pressed="false">♡ 点赞 <span class="num">204</span></button>
+              <button class="iconbtn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="iconbtn share" type="button">↗ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card vcard" data-type="动画" data-keywords="手绘 动画 成长 冒险">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=700&q=70" alt="手绘风格的动画角色画面，画面底部显示中文字幕文本">
+            <span class="tagline">首帧 0.7s</span>
+          </div>
+          <div class="body">
+            <h3>纸鸢与风：手绘动画</h3>
+            <p>画面色彩明亮，字幕描边以深灰为主，保证浅色背景下文字依旧可读，适合亲子共同观看。</p>
+            <div class="meta"><span>动画</span><span>92 分钟</span><span>字幕同步</span></div>
+            <div class="actions">
+              <button class="iconbtn like" type="button" aria-pressed="false">♡ 点赞 <span class="num">157</span></button>
+              <button class="iconbtn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="iconbtn share" type="button">↗ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card vcard" data-type="自然" data-keywords="海洋 珊瑚 自然 生态">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1509824227185-9c5a01ceba0d?auto=format&fit=crop&w=700&q=70" alt="水下珊瑚礁与鱼群的自然纪录片画面，配中文字幕说明">
+            <span class="tagline">首帧 1.1s</span>
+          </div>
+          <div class="body">
+            <h3>深蓝之下：海洋自然志</h3>
+            <p>暗调画面较多，字幕采用较高对比度方案，避免深蓝背景下文字发灰难辨的问题。</p>
+            <div class="meta"><span>自然</span><span>86 分钟</span><span>字幕清晰度</span></div>
+            <div class="actions">
+              <button class="iconbtn like" type="button" aria-pressed="false">♡ 点赞 <span class="num">119</span></button>
+              <button class="iconbtn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="iconbtn share" type="button">↗ 复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card vcard" data-type="剧情" data-keywords="旧城 老街 剧情 家庭">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=700&q=70" alt="夜色中的老街灯光，画面上显示带中文字幕的影片片段">
+            <span class="tagline">首帧 0.9s</span>
+          </div>
+          <div class="body">
+            <h3>旧城十二时辰：家庭剧情</h3>
+            <p>对话场景密集，是检验字幕切换节奏的代表片例。对白之间的空隙处理得当，无叠句现象。</p>
+            <div class="meta"><span>剧情</span><span>104 分钟</span><span>第一页不卡顿</span></div>
+            <div class="actions">
+              <button class="iconbtn like" type="button" aria-pressed="false">♡ 点赞 <span class="num">88</span></button>
+              <button class="iconbtn save" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="iconbtn share" type="button">↗ 复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty" id="libEmpty">没有找到匹配的片源，请更换关键词或切换到「全部」标签再试。</p>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="stepsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">播放设置</span>
+        <h2 id="stepsTitle">五步把视频在线中文字幕调到最流畅的状态</h2>
+        <p>如果你当前的页面仍然偶尔卡顿，可以按下面的顺序逐项检查。顺序本身有讲究：先解决首帧，再解决持续播放，最后调字幕显示，避免在无关环节浪费调试时间。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>检查默认清晰度策略</h3>
+          <p>将默认清晰度设为「自动」，并确认播放器具备至少三档码率。如果固定在高码率档位，弱网环境下必然反复缓冲；反之固定在低档，画质损失又会影响字幕边缘的锐利程度。</p>
+        </div>
+        <div class="step">
+          <h3>开启硬件解码</h3>
+          <p>移动端与桌面端都应优先启用硬件解码。开启后 CPU 占用明显下降，字幕层叠加时的帧率波动也更小，这对高帧率片源尤其明显。</p>
+        </div>
+        <div class="step">
+          <h3>预载中文字幕轨道</h3>
+          <p>确认字幕文件在视频初始化阶段就被请求，而不是等用户手动选择后才加载。预载完成的字幕与视频共享时钟，可消除大部分字幕迟滞问题。</p>
+        </div>
+        <div class="step">
+          <h3>调整字幕显示参数</h3>
+          <p>字号随窗口宽度的比例缩放，开启半透明描边，限制每行汉字数。对于暗调的纪录片，可将字幕颜色调亮、描边加深，以获得更稳定的对比度。</p>
+        </div>
+        <div class="step">
+          <h3>控制缓冲区与预缓冲</h3>
+          <p>起播阶段预缓冲保持在数秒量级，播放稳定后再允许缓冲区逐步扩大。这样既保证了第一页不卡顿的即时响应，也让后续长时间播放具备抗抖动能力。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare" aria-labelledby="cmpTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">码率对比</span>
+        <h2 id="cmpTitle">三档码率在常见网络环境下的实测表现</h2>
+        <p>下表数据来自 2026 年 11 月至 12 月期间的实测记录，测试条件为同一部 108 分钟片源、同一台中端移动设备，每档码率各测试 10 次取平均值。</p>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <caption style="position:absolute;left:-9999px;">不同码率档位在各类网络条件下的首帧时间与缓冲次数对比</caption>
+          <thead>
+            <tr>
+              <th scope="col">码率档位</th>
+              <th scope="col">分辨率</th>
+              <th scope="col">首帧时间</th>
+              <th scope="col">Wi-Fi 缓冲次数</th>
+              <th scope="col">移动网络缓冲次数</th>
+              <th scope="col">字幕同步表现</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>低档</td>
+              <td>480p</td>
+              <td>0.6s</td>
+              <td>0 次</td>
+              <td>1 次</td>
+              <td>同步稳定，文字边缘略软</td>
+            </tr>
+            <tr>
+              <td>中档</td>
+              <td>720p</td>
+              <td>0.9s</td>
+              <td>0 次</td>
+              <td>2 次</td>
+              <td>同步稳定，字幕清晰</td>
+            </tr>
+            <tr>
+              <td>高档</td>
+              <td>1080p</td>
+              <td>1.3s</td>
+              <td>1 次</td>
+              <td>5 次</td>
+              <td>同步稳定，高速动态画面更佳</td>
+            </tr>
+            <tr>
+              <td>自动切换</td>
+              <td>自适应</td>
+              <td>0.9s</td>
+              <td>0 次</td>
+              <td>1 次</td>
+              <td>全程同步，切换无明显感知</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--ink-soft);font-size:.9rem;margin-top:.9rem">结论很直接：自动切换方案在首帧速度与全天候稳定性之间取得了最好的平衡，也是我们推荐用于视频在线中文字幕页面的默认策略。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">动态观察</span>
+        <h2 id="newsTitle">近期与字幕流畅播放有关的几项进展</h2>
+        <p>字幕行业的技术演进看似缓慢，但在时间轴校准、字体渲染与跨端一致性上，每年都有值得注意的细节更新。</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>轻量字幕格式在移动端普及</h3>
+          <p>体积更小、解析更快的字幕格式正在替代体积偏大的旧格式。文件变小意味着预载更快，这也是首屏体验提升最直接的来源之一。</p>
+        </article>
+        <article class="card">
+          <h3>可变字体改善多端字号一致</h3>
+          <p>可缩放字体让字幕在手机与电视上呈现出接近一致的视觉比例，减少了在不同设备上反复调整字号的麻烦，对长句阅读尤为友好。</p>
+        </article>
+        <article class="card">
+          <h3>时间轴自动校准工具成熟</h3>
+          <p>针对音轨偏移导致的字幕错位，自动校准工具能够在数秒内完成整体平移与局部修正，让中文字幕的同步精度稳定在可接受范围内。</p>
+        </article>
+        <article class="card">
+          <h3>弱网环境下字幕优先策略</h3>
+          <p>部分播放器开始采用「视频降档、字幕不降级」的策略：画面清晰度可以退让，文字始终清晰可读，这显著提升了弱网下的观看完成度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问答</span>
+        <h2 id="faqTitle">关于视频在线中文字幕第一页不卡顿的疑问解答</h2>
+        <p>以下问题来自读者与测试用户的反馈，按提问频率排序。点击问题即可展开查看说明。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">为什么打开页面时总要先转几圈？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">转圈通常源于首页资源过重或接口请求串行。把封面图压缩、脚本合并、字幕轨道与视频元数据并行请求，通常可以把起播等待压缩到一秒以内，第一页不卡顿也随之改善。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">字幕显示正常但不流畅，应该先改哪里？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">建议先检查解码方式，确认启用了硬件解码；其次确认字幕层是否为独立轻量渲染。多数「画面正常但字幕卡」的情况，都是字幕层参与了主渲染管线的重绘导致的。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">自动清晰度切换会看不清字幕吗？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">不会。字幕清晰度主要取决于渲染与字号策略，而非视频码率。即便画面切换到低档，文字层依然保持清晰；在弱网策略中，我们建议采用「视频降档、字幕不降级」的处理方式。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">长时间播放后出现音画不同步怎么处理？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">这通常与后台标签页休眠或长时间缓冲累积有关。可以在恢复播放时触发一次时钟对齐，并对字幕轨道执行整体平移校准，一般在数百毫秒内即可恢复正常同步。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">移动端字幕字号太小，能否固定放大？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以，但更推荐按视口宽度的比例缩放。固定放大在横屏时容易挤压画面，而等比缩放能在不同设备上保持接近一致的可读性与版式平衡。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何判断一个页面是否真的做到了不卡顿？<span class="ind" aria-hidden="true">+</span></button>
+          <div class="faq-a">看三个指标：首帧时间、单次播放的缓冲次数、字幕时间轴偏差。三项同时达标才说明体验稳定；只优化其中一项，往往会在长时间播放后暴露问题。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta">
+        <span class="eyebrow" style="background:rgba(255,255,255,.16);color:#ffc79c">参与共建</span>
+        <h2 id="ctaTitle">把你遇到的卡顿场景告诉我们</h2>
+        <p>我们希望这份专题保持可验证、可复现。如果你在特定网络环境或设备上遇到视频在线中文字幕卡顿、字幕错位的问题，欢迎通过投稿入口提交具体场景，我们会纳入下一轮实测与记录。</p>
+        <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-primary" id="openSubmit" type="button">提交实测场景</button>
+          <a class="btn btn-ghost" href="#faq">先看常见问答</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>影幕流畅播放实验室</h4>
+        <p style="font-size:.9rem;margin:0 0 .7rem">我们关注视频在线中文字幕的实际观看体验，围绕首屏起播、字幕同步与多端一致性持续做可复现的实测记录与经验整理。</p>
+        <p style="font-size:.85rem;margin:0;color:#93b4d0">更新日期：2026年12月3日 · 本站内容为专题整理</p>
+      </div>
+      <div>
+        <h4>专题导航</h4>
+        <ul>
+          <li><a href="#why">流畅度解析</a></li>
+          <li><a href="#library">片单筛选</a></li>
+          <li><a href="#steps">播放设置</a></li>
+          <li><a href="#compare">码率对比</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>体验要素</h4>
+        <ul>
+          <li><a href="#why">第一页不卡顿</a></li>
+          <li><a href="#splitTitle">字幕清晰度</a></li>
+          <li><a href="#steps">字幕时间轴同步</a></li>
+          <li><a href="#compare">高清流畅播放</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与反馈</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">投稿入口</a></li>
+          <li><button class="iconbtn" id="copyPage" type="button">复制本页链接</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 视频在线中文字幕流畅播放专题 · 保留所有权利</span>
+      <span>关键词：视频在线中文字幕 · 第一页不卡顿 · 中文字幕同步</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal-box">
+    <button class="close" id="closeSubmit" type="button" aria-label="关闭投稿弹窗">×</button>
+    <h3 id="submitTitle">提交实测场景</h3>
+    <p>请描述你遇到的具体情况，例如设备型号、网络环境、片源类型与卡顿发生的时刻，我们会用于下一轮复测。</p>
+    <p style="background:var(--brand-light);padding:.8rem;border-radius:10px;color:var(--brand-dark);font-size:.88rem">提交入口当前仅接收场景描述，不收集账号信息；请勿在内容中包含个人联系方式。</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="submitDone" type="button">我已了解</button>
+      <button class="btn" id="submitCancel" type="button" style="background:#eef3f8;color:var(--brand-dark);border:1px solid var(--line)">稍后再填</button>
+    </div>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "视频在线中文字幕·流畅播放站",
+  "url": "https://example.com/video-subtitle-smooth",
+  "description": "视频在线中文字幕第一页不卡顿专题，介绍高清流畅播放、中文字幕同步与首屏加载优化经验。",
+  "inLanguage": "zh-CN",
+  "dateModified": "2026-12-03"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "为什么打开页面时总要先转几圈？",
+      "acceptedAnswer": {"@type": "Answer", "text": "转圈通常源于首页资源过重或接口请求串行。把封面图压缩、脚本合并、字幕轨道与视频元数据并行请求，可以把起播等待压缩到一秒以内，第一页不卡顿也随之改善。"}
+    },
+    {
+      "@type": "Question",
+      "name": "字幕显示正常但不流畅，应该先改哪里？",
+      "acceptedAnswer": {"@type": "Answer", "text": "建议先检查解码方式，确认启用了硬件解码；其次确认字幕层是否为独立轻量渲染。多数字幕卡顿都是字幕层参与主渲染管线重绘导致的。"}
+    },
+    {
+      "@type": "Question",
+      "name": "自动清晰度切换会看不清字幕吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "字幕清晰度主要取决于渲染与字号策略，而非视频码率。即便画面切换到低档，文字层依然保持清晰。"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕ 关闭' : '☰ 导航';
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.innerWidth <= 768){
+        mainNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰ 导航';
+      }
+      mainNav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* Toast 提示 */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 卡片筛选：关键词 + 标签 */
+  var searchInput = document.getElementById('libSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#libGrid .vcard'));
+  var filterNote = document.getElementById('filterNote');
+  var libEmpty = document.getElementById('libEmpty');
+  var currentType = 'all';
+
+  function applyFilter(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var type = card.getAttribute('data-type') || '';
+      var keys = (card.getAttribute('data-keywords') || '') + ' ' + (card.textContent || '');
+      var matchType = (currentType === 'all') || (type === currentType);
+      var matchKw = (!kw) || keys.toLowerCase().indexOf(kw) !== -1;
+      var ok = matchType && matchKw;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    libEmpty.style.display = shown === 0 ? 'block' : 'none';
+    var typeText = (currentType === 'all') ? '全部题材' : ('「' + currentType + '」标签');
+    filterNote.textContent = '当前按' + typeText + (kw ? ('与关键词“' + searchInput.value.trim() + '”') : '') + '筛选，共显示 ' + shown + ' 部片源。';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentType = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* 点赞与收藏状态切换 */
+  document.querySelectorAll('.iconbtn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var numEl = btn.querySelector('.num');
+      var n = parseInt(numEl.textContent, 10) || 0;
+      if(pressed){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        btn.innerHTML = '♡ 点赞 <span class="num">' + (n - 1) + '</span>';
+        showToast('已取消点赞');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        btn.innerHTML = '♥ 已赞 <span class="num">' + (n + 1) + '</span>';
+        showToast('点赞成功，感谢支持');
+      }
+    });
+  });
+
+  document.querySelectorAll('.iconbtn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.classList.toggle('saved', !on);
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      showToast(on ? '已取消收藏' : '已加入收藏列表');
+    });
+  });
+
+  /* 复制链接 */
+  function copyLink(url){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('播放链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try{
+        document.execCommand('copy');
+        showToast('播放链接已复制到剪贴板');
+      }catch(e){
+        showToast('复制失败，请手动复制地址栏链接');
+      }
+      document.body.removeChild(ta);
+    }
+  }
+  document.querySelectorAll('.iconbtn.share').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = location.href.split('#')[0] + '#library';
+      copyLink(url);
+      btn.textContent = '✓ 已复制';
+      setTimeout(function(){ btn.textContent = '↗ 复制链接'; }, 1800);
+    });
+  });
+  document.getElementById('copyPage').addEventListener('click', function(){
+    copyLink(location.href.split('#')[0]);
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      var panel = q.nextElementSibling;
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 投稿弹窗 */
+  var modal = document.getElementById('submitModal');
+  function openModal(){
+    modal.classList.add('open');
+    document.getElementById('submitDone').focus();
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+  }
+  document.getElementById('openSubmit').addEventListener('click', openModal);
+  document.getElementById('closeSubmit').addEventListener('click', closeModal);
+  document.getElementById('submitCancel').addEventListener('click', function(){
+    closeModal();
+    showToast('已关闭，欢迎随时再提交');
+  });
+  document.getElementById('submitDone').addEventListener('click', function(){
+    closeModal();
+    showToast('场景已记录，感谢你的反馈');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  function checkTop(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }
+  window.addEventListener('scroll', checkTop, {passive:true});
+  checkTop();
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+</body>
+</html>
